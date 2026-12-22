@@ -1,0 +1,82 @@
+{
+  "name": "eslint-plugin-functions-robust",
+  "version": "0.1.0",
+  "description": "ESLint and Oxlint rules that keep functions robust, with arrows for callbacks and object properties and declarations for the rest.",
+  "keywords": [
+    "eslint",
+    "eslint-plugin",
+    "eslintplugin",
+    "functions-robust",
+    "oxlint",
+    "typescript"
+  ],
+  "homepage": "https://github.com/cunarist/eslint-plugin-functions-robust#readme",
+  "bugs": {
+    "url": "https://github.com/cunarist/eslint-plugin-functions-robust/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cunarist/eslint-plugin-functions-robust.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "imports": {
+    "#plugin": "./src/plugin/index.ts",
+    "#rules": "./src/rules/index.ts",
+    "#testing": "./src/testing/index.ts",
+    "#helpers": "./src/helpers/index.ts"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "docs": "eslint-doc-generator"
+  },
+  "dependencies": {
+    "@eslint/core": "^0.17.0",
+    "picomatch": "^4.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@types/picomatch": "^4.0.2",
+    "@typescript-eslint/parser": "^8.71.1",
+    "@typescript-eslint/types": "^8.71.1",
+    "eslint": "^9.39.5",
+    "eslint-doc-generator": "^3.7.1",
+    "vite-plus": "^1.1.0"
+  },
+  "peerDependencies": {
+    "eslint": ">=9"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "eslint-doc-generator": {
+    "configEmoji": [
+      [
+        "all",
+        "🧩"
+      ]
+    ],
+    "ruleListColumns": [
+      "name",
+      "description",
+      "configsError",
+      "fixable",
+      "hasSuggestions"
+    ],
+    "ruleDocSectionInclude": [
+      "Rule Details",
+      "When Not To Use It"
+    ],
+    "urlConfigs": "https://github.com/cunarist/eslint-plugin-functions-robust#configs-and-rules"
+  }
+}
