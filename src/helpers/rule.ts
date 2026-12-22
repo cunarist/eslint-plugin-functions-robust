@@ -2,6 +2,7 @@ import type {
   LanguageOptions,
   RuleContext,
   RuleDefinition,
+  RuleDefinitionTypeOptions,
   RuleVisitor,
   TextSourceCode,
 } from "@eslint/core";
@@ -50,7 +51,7 @@ export interface RobustSourceCode extends TextSourceCode {
 export type RobustContext = RuleContext<{
   LangOptions: LanguageOptions;
   Code: RobustSourceCode;
-  RuleOptions: [];
+  RuleOptions: never[];
   Node: TSESTree.Node;
   MessageIds: string;
 }>;
@@ -63,14 +64,18 @@ export type RobustContext = RuleContext<{
  * node parameter itself. The type-aware `no-unsafe-*` lint rules in
  * `vite.config.ts` catch a parameter left as `any`.
  */
-export interface RobustRuleTypes {
+export interface RobustRuleBaseTypes extends RuleDefinitionTypeOptions {
   LangOptions: LanguageOptions;
   Code: RobustSourceCode;
-  RuleOptions: [];
   Visitor: RuleVisitor;
   Node: TSESTree.Node;
   MessageIds: string;
   ExtRuleDocs: unknown;
+}
+
+/** The type parameters of a rule in this package that takes no options. */
+export interface RobustRuleTypes extends RobustRuleBaseTypes {
+  RuleOptions: never[];
 }
 
 /** A rule in this package, in ESLint's standard `create` form. */

@@ -7,7 +7,7 @@
 import type { Position, RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/types";
 
-import type { RobustRuleTypes, RobustSourceCode } from "#helpers";
+import type { RobustRuleBaseTypes, RobustSourceCode } from "#helpers";
 
 /**
  * The published rules' source code, plus the comment list and the index to
@@ -19,8 +19,13 @@ export interface ProjectSourceCode extends RobustSourceCode {
 }
 
 /** The published rules' type parameters, with comments readable. */
-export interface ProjectRuleTypes extends RobustRuleTypes {
+export interface ProjectRuleBaseTypes extends RobustRuleBaseTypes {
   Code: ProjectSourceCode;
+}
+
+/** The type parameters of a repo-local rule that takes no options. */
+export interface ProjectRuleTypes extends ProjectRuleBaseTypes {
+  RuleOptions: never[];
 }
 
 /** A repo-local rule, in ESLint's standard `create` form. */
