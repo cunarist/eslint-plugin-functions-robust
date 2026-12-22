@@ -96,10 +96,11 @@ releases.
 🧩 Set in the `all` [configuration](https://github.com/cunarist/eslint-plugin-functions-robust#configs-and-rules).\
 🔧 Automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/user-guide/command-line-interface#--fix).
 
-| Name                                                           | Description                                                                                                                                             | 💼 | 🔧 |
-| :------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :- | :- |
-| [arrow-in-function-body](docs/rules/arrow-in-function-body.md) | Disallow arrow class fields and arrow declarations, since an arrow class field creates a closure per instance while a method is shared on the prototype | 🧩 | 🔧 |
-| [object-function-style](docs/rules/object-function-style.md)   | Disallow method shorthand, function expressions, and accessors in object literals in favor of arrows and generators                                     | 🧩 | 🔧 |
+| Name                                                                     | Description                                                                                                                                                  | 💼 | 🔧 |
+| :----------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- | :- | :- |
+| [arrow-in-function-body](docs/rules/arrow-in-function-body.md)           | Disallow arrow class fields and arrow declarations, since an arrow class field creates a closure per instance while a method is shared on the prototype      | 🧩 | 🔧 |
+| [no-bind-in-listener-removal](docs/rules/no-bind-in-listener-removal.md) | Disallow `.bind(...)` calls and inline functions as the listener of `removeEventListener`, since each makes a new function and the listener is never removed | 🧩 |    |
+| [object-function-style](docs/rules/object-function-style.md)             | Disallow method shorthand, function expressions, and accessors in object literals in favor of arrows and generators                                          | 🧩 | 🔧 |
 
 <!-- end auto-generated rules list -->
 <!-- prettier-ignore-end -->

@@ -4,7 +4,7 @@
 
 - **eslint-plugin-functions-robust** keeps each kind of function in one form.
   One ESLint plugin that also runs under Oxlint. Namespace `functions-robust`.
-- Rules are `arrow-in-function-body` and `object-function-style`. Both are in the `all` config, the only config.
+- Rules are `arrow-in-function-body`, `no-bind-in-listener-removal` and `object-function-style`. All are in the `all` config, the only config.
   `tests/configs.test.ts` pins the list, so any other rule needs the user.
 - The package's only export is the default one, the plugin, written in
   `src/plugin/index.ts`. Its configs live at `plugin.configs`.

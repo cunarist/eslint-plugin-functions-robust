@@ -5,7 +5,11 @@ import plugin from "#plugin";
 const NAMESPACE = "functions-robust";
 
 /** Every published rule. A repo-only rule goes in `scripts/project-lint.ts`. */
-const PUBLISHED_RULES: string[] = ["arrow-in-function-body", "object-function-style"];
+const PUBLISHED_RULES: string[] = [
+  "arrow-in-function-body",
+  "no-bind-in-listener-removal",
+  "object-function-style",
+];
 
 describe("plugin.rules", () => {
   it("holds exactly the published rules", () => {
