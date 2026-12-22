@@ -6,3 +6,4 @@
 export * from "./docs.ts";
 export type * from "./rule.ts";
 export * from "./arrow.ts";
+export * from "./field.ts";

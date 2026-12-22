@@ -100,6 +100,7 @@ releases.
 | :----------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- | :- | :- |
 | [arrow-in-function-body](docs/rules/arrow-in-function-body.md)           | Disallow arrow class fields and arrow declarations, since an arrow class field creates a closure per instance while a method is shared on the prototype      | 🧩 | 🔧 |
 | [no-bind-in-listener-removal](docs/rules/no-bind-in-listener-removal.md) | Disallow `.bind(...)` calls and inline functions as the listener of `removeEventListener`, since each makes a new function and the listener is never removed | 🧩 |    |
+| [no-function-class-field](docs/rules/no-function-class-field.md)         | Disallow function expression class fields, since each instance gets its own function while a method is shared on the prototype                               | 🧩 | 🔧 |
 | [object-function-style](docs/rules/object-function-style.md)             | Disallow method shorthand, function expressions, and accessors in object literals in favor of arrows and generators                                          | 🧩 | 🔧 |
 
 <!-- end auto-generated rules list -->
