@@ -52,6 +52,15 @@ testRule("arrow-in-function-body", arrowInFunctionBodyRule, {
     "setup({ onClick: () => 1 });",
     "class A { m() { return { fmt: () => 1 }; } }",
 
+    // allows an arrow in a decorator's object argument, which runs once per class
+    "class A { @property({ hasChanged: (a, b) => a !== b }) accessor x = 1; }",
+
+    // allows an arrow as a direct decorator call argument
+    "class A { @dec(() => 1) x = 1; }",
+
+    // allows an arrow in a computed key's call argument
+    "class A { [make(() => 1)] = 2; }",
+
     // allows module code with no arrows
     "function f() { return 1; }\nclass A { m() { return 1; } }",
   ],
@@ -89,6 +98,15 @@ testRule("arrow-in-function-body", arrowInFunctionBodyRule, {
 
     // rejects an arrow in a call argument that sits in an arrow in a field
     { code: "class A { x = debounce(() => [1].map((y) => y)); }", errors: [ARROW, ARROW] },
+
+    // rejects a private field whose call argument is an array callback
+    { code: "class A { #ids = this.items.map((x) => x.id); }", errors: [ARROW] },
+
+    // rejects an arrow in a decorator of a class that sits in an arrow field
+    { code: "class A { x = class { @dec(() => 1) y = 2; }; }", errors: [ARROW] },
+
+    // rejects an arrow wrapping a class whose decorator uses this, since the arrow lends this
+    { code: "const f = () => class { @dec(this.x) y = 1; };", errors: [ARROW] },
 
     // rejects an arrow in a class static block that is not a call argument
     { code: "class A { static { const f = () => 1; use(f); } }", errors: [ARROW] },

@@ -120,6 +120,9 @@ testRule("object-function-style", objectFunctionStyleRule, {
     { code: "const o = { async run() { return this.fetch(); } };", errors: [USES_THIS] },
     { code: "const o = { run(this: Host) { return 1; } };", errors: [USES_THIS] },
 
+    // reports a this in a class field's computed key, which belongs to the function, not the field
+    { code: "const o = { run() { class A { [this.k] = 1; } return A; } };", errors: [USES_THIS] },
+
     // reports without a fix a function that uses arguments or new.target
     { code: "const o = { run() { return arguments[0]; } };", errors: [NEEDS_CLASS] },
     { code: "const o = { run() { return () => arguments.length; } };", errors: [NEEDS_CLASS] },

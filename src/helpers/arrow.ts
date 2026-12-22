@@ -66,17 +66,30 @@ function isObjectPropertyValue(arrow: TSESTree.ArrowFunctionExpression): boolean
 }
 
 /**
+ * Whether `child` is the value of a class field or accessor. A decorator or a
+ * computed key hangs off the same node but runs once per class, in the scope
+ * around the class, so it does not count.
+ */
+function isFieldValue(node: TSESTree.Node, child: TSESTree.Node): boolean {
+  return (
+    (node.type === "PropertyDefinition" || node.type === "AccessorProperty") && node.value === child
+  );
+}
+
+/**
  * Whether the arrow is written in a class field initializer, outside any
  * function that initializer contains. Each instance runs it again.
  */
 function isInFieldInitializer(arrow: TSESTree.ArrowFunctionExpression): boolean {
+  let child: TSESTree.Node = arrow;
   for (let current: TSESTree.Node | undefined = arrow.parent; current; current = current.parent) {
     if (isFunctionLike(current)) {
       return false;
     }
-    if (current.type === "PropertyDefinition" || current.type === "AccessorProperty") {
+    if (isFieldValue(current, child)) {
       return true;
     }
+    child = current;
   }
   return false;
 }
@@ -112,18 +125,19 @@ export function visitArrowsBorrowingThis(
   node: TSESTree.Node,
   visit: (arrow: TSESTree.ArrowFunctionExpression) => void,
 ): void {
+  let child: TSESTree.Node = node;
   for (let current: TSESTree.Node | undefined = node.parent; current; current = current.parent) {
     if (current.type === "ArrowFunctionExpression") {
       visit(current);
     } else if (
       current.type === "FunctionDeclaration" ||
       current.type === "FunctionExpression" ||
-      current.type === "PropertyDefinition" ||
-      current.type === "AccessorProperty" ||
-      current.type === "StaticBlock"
+      current.type === "StaticBlock" ||
+      isFieldValue(current, child)
     ) {
       return;
     }
+    child = current;
   }
 }
 
@@ -177,18 +191,22 @@ export function functionParts(
   };
 }
 
-/** The nearest function, field, or block that gives `this` its meaning. */
+/**
+ * The nearest function, field value, or block that gives `this` its meaning. A
+ * decorator or computed key of a field does not count, only the field's value.
+ */
 export function thisOwner(node: TSESTree.Node): TSESTree.Node | null {
+  let child: TSESTree.Node = node;
   for (let current: TSESTree.Node | undefined = node.parent; current; current = current.parent) {
     if (
       current.type === "FunctionDeclaration" ||
       current.type === "FunctionExpression" ||
-      current.type === "PropertyDefinition" ||
-      current.type === "AccessorProperty" ||
-      current.type === "StaticBlock"
+      current.type === "StaticBlock" ||
+      isFieldValue(current, child)
     ) {
       return current;
     }
+    child = current;
   }
   return null;
 }
