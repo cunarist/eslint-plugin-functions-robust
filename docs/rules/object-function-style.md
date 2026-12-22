@@ -1,4 +1,4 @@
-# functions-robust/no-object-method-shorthand
+# functions-robust/object-function-style
 
 📝 Disallow method shorthand, function expressions, and accessors in object literals in favor of arrows and generators.
 

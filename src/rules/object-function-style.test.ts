@@ -1,6 +1,6 @@
 import { spanOf, testRule } from "#testing";
 
-import { noObjectMethodShorthandRule } from "./no-object-method-shorthand.ts";
+import { objectFunctionStyleRule } from "./object-function-style.ts";
 
 const ARROW = { messageId: "arrow" };
 const USES_THIS = { messageId: "uses-this" };
@@ -10,7 +10,7 @@ const ACCESSOR = { messageId: "accessor" };
 
 const methodCode = "const o = { run() { return 1; } };";
 
-testRule("no-object-method-shorthand", noObjectMethodShorthandRule, {
+testRule("object-function-style", objectFunctionStyleRule, {
   valid: [
     // allows an arrow property
     "const o = { run: () => 1 };",

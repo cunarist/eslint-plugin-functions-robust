@@ -7,10 +7,10 @@
 import type { RobustRule } from "#helpers";
 
 import { arrowInFunctionBodyRule } from "./arrow-in-function-body.ts";
-import { noObjectMethodShorthandRule } from "./no-object-method-shorthand.ts";
+import { objectFunctionStyleRule } from "./object-function-style.ts";
 
 /** Every rule, keyed by rule id, in alphabetical order. */
 export const rules: Map<string, RobustRule> = new Map<string, RobustRule>([
   ["arrow-in-function-body", arrowInFunctionBodyRule],
-  ["no-object-method-shorthand", noObjectMethodShorthandRule],
+  ["object-function-style", objectFunctionStyleRule],
 ]);

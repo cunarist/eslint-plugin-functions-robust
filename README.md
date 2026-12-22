@@ -82,7 +82,7 @@ export default defineConfig({
 
 Rule ids use the `functions-robust/` prefix, e.g.
 `functions-robust/arrow-in-function-body`. Turn off `object-shorthand`, which
-asks for the opposite of `no-object-method-shorthand`.
+asks for the opposite of `object-function-style`.
 
 ## Configs and rules
 
@@ -96,10 +96,10 @@ releases.
 🧩 Set in the `all` [configuration](https://github.com/cunarist/eslint-plugin-functions-robust#configs-and-rules).\
 🔧 Automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/user-guide/command-line-interface#--fix).
 
-| Name                                                                   | Description                                                                                                                                             | 💼 | 🔧 |
-| :--------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :- | :- |
-| [arrow-in-function-body](docs/rules/arrow-in-function-body.md)         | Disallow arrow class fields and arrow declarations, since an arrow class field creates a closure per instance while a method is shared on the prototype | 🧩 | 🔧 |
-| [no-object-method-shorthand](docs/rules/no-object-method-shorthand.md) | Disallow method shorthand, function expressions, and accessors in object literals in favor of arrows and generators                                     | 🧩 | 🔧 |
+| Name                                                           | Description                                                                                                                                             | 💼 | 🔧 |
+| :------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :- | :- |
+| [arrow-in-function-body](docs/rules/arrow-in-function-body.md) | Disallow arrow class fields and arrow declarations, since an arrow class field creates a closure per instance while a method is shared on the prototype | 🧩 | 🔧 |
+| [object-function-style](docs/rules/object-function-style.md)   | Disallow method shorthand, function expressions, and accessors in object literals in favor of arrows and generators                                     | 🧩 | 🔧 |
 
 <!-- end auto-generated rules list -->
 <!-- prettier-ignore-end -->

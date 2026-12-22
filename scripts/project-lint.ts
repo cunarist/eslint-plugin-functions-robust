@@ -90,7 +90,7 @@ const rules: DummyRuleMap = {
   // Off, collides with this repo's or the published plugin's conventions.
   // Collides with mutable AST nodes.
   "typescript/prefer-readonly-parameter-types": "off",
-  // Collides with functions-robust/no-object-method-shorthand, which asks for the opposite.
+  // Collides with functions-robust/object-function-style, which asks for the opposite.
   "object-shorthand": "off",
   // Collides with plain TypeScript classes: no `public` noise.
   "typescript/explicit-member-accessibility": "off",

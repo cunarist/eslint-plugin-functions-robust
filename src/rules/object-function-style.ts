@@ -93,7 +93,7 @@ function reportFunction(context: RobustContext, property: FunctionProperty, usag
 }
 
 /**
- * `no-object-method-shorthand` - in an object literal, a function property may
+ * `object-function-style` - in an object literal, a function property may
  * only be an arrow or a generator function expression.
  *
  * Method shorthand, `{ run() {} }`, and `{ run: function () {} }` become an
@@ -107,13 +107,13 @@ function reportFunction(context: RobustContext, property: FunctionProperty, usag
  * Turn off `object-shorthand` in ESLint core and Oxlint, which asks for the
  * opposite.
  */
-export const noObjectMethodShorthandRule: RobustRule = {
+export const objectFunctionStyleRule: RobustRule = {
   meta: {
     type: "suggestion",
     docs: {
       description:
         "Disallow method shorthand, function expressions, and accessors in object literals in favor of arrows and generators",
-      url: docsUrl("no-object-method-shorthand"),
+      url: docsUrl("object-function-style"),
     },
     fixable: "code",
     schema: [],
