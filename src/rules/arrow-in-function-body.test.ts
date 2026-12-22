@@ -4,8 +4,6 @@ import { arrowInFunctionBodyRule } from "./arrow-in-function-body.ts";
 
 const ARROW = { messageId: "arrow" };
 
-const IGNORE_TRANSLATIONS = [{ ignore: ["src/translations/**"] }];
-
 const scrollCode = "class A {\n  #update() {}\n  #onScroll = debounce(() => this.#update());\n}";
 
 const fieldCode = "class A {\n  handle = () => 1;\n}";
@@ -56,18 +54,6 @@ testRule("arrow-in-function-body", arrowInFunctionBodyRule, {
 
     // allows module code with no arrows
     "function f() { return 1; }\nclass A { m() { return 1; } }",
-
-    // skips files matched by the ignore option
-    {
-      code: "export const title = () => 'Hello';",
-      options: IGNORE_TRANSLATIONS,
-      filename: "src/translations/en.ts",
-    },
-    {
-      code: "const f = () => 1;\nclass A { x = () => 1; }",
-      options: [{ ignore: ["**/*.translations.ts"] }],
-      filename: "src/a/en.translations.ts",
-    },
   ],
   invalid: [
     // rejects a module-level arrow declaration, highlighting the arrow only
@@ -113,16 +99,6 @@ testRule("arrow-in-function-body", arrowInFunctionBodyRule, {
       output: "function f() { return () => 1; }",
       errors: [ARROW, ARROW],
     },
-
-    // keeps the ignore option from skipping files it does not match
-    {
-      code: "export const title = () => 'Hello';",
-      options: IGNORE_TRANSLATIONS,
-      filename: "src/other/en.ts",
-      output: "export function title() { return 'Hello'; }",
-      errors: [ARROW],
-    },
-    { code: "const f = this.g, h = () => 1;", options: [{ ignore: [] }], errors: [ARROW] },
 
     // fixes an arrow class field that does not use this into a method
     {

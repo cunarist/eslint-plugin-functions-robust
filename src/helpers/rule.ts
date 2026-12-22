@@ -46,17 +46,11 @@ export interface RobustSourceCode extends TextSourceCode {
   getText: (node?: TSESTree.Node) => string;
 }
 
-/** The options of `arrow-in-function-body`, the one rule that takes any. */
-export interface RobustOptions {
-  /** Globs, relative to the working directory, of files the rule skips. */
-  ignore?: string[];
-}
-
 /** The context a rule's `create` receives. */
 export type RobustContext = RuleContext<{
   LangOptions: LanguageOptions;
   Code: RobustSourceCode;
-  RuleOptions: [RobustOptions?];
+  RuleOptions: [];
   Node: TSESTree.Node;
   MessageIds: string;
 }>;
@@ -72,7 +66,7 @@ export type RobustContext = RuleContext<{
 export interface RobustRuleTypes {
   LangOptions: LanguageOptions;
   Code: RobustSourceCode;
-  RuleOptions: [RobustOptions?];
+  RuleOptions: [];
   Visitor: RuleVisitor;
   Node: TSESTree.Node;
   MessageIds: string;

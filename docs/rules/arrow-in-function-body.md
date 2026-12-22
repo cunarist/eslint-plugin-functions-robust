@@ -69,20 +69,6 @@ When a bound `this` is truly needed, call `.bind(this)` explicitly where the fun
 
 Everything else is reported with no fix.
 
-## Options
-
-`ignore` is an array of file globs, relative to the working directory, for files the rule skips, such as translation tables. The default is `[]`, so every file is checked, test files included.
-
-```ts
-export default [
-  {
-    rules: {
-      "functions-robust/arrow-in-function-body": ["error", { ignore: ["src/translations/**"] }],
-    },
-  },
-];
-```
-
 ## When Not To Use It
 
-Turn it off for code that is mostly data of arrows, such as a translations table, or use `ignore`.
+Turn it off for code that is mostly data of arrows. A translation table written as object property arrows, such as `{ title: () => "Hello" }`, is already allowed, so it needs no exception. To skip whole files, use the flat config `files` and `ignores` keys.

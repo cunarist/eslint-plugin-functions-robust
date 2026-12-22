@@ -1,8 +1,5 @@
-import path from "node:path";
-
 import type { RuleFixer, RuleTextEdit } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/types";
-import picomatch from "picomatch";
 
 import {
   type RobustRule,
@@ -15,16 +12,6 @@ import {
   isPropertyName,
   visitArrowsBorrowingThis,
 } from "#helpers";
-
-/** Whether the linted file matches one of the `ignore` globs. */
-function isIgnored(context: RobustContext): boolean {
-  const globs = context.options[0]?.ignore ?? [];
-  if (globs.length === 0) {
-    return false;
-  }
-  const relativePath = path.relative(context.cwd, context.filename).split(path.sep).join("/");
-  return picomatch.isMatch(relativePath, globs, { dot: true });
-}
 
 /** A class field `name = () => ...` written as the method `name() {...}`. */
 function methodText(
@@ -148,25 +135,13 @@ export const arrowInFunctionBodyRule: RobustRule = {
       url: docsUrl("arrow-in-function-body"),
     },
     fixable: "code",
-    schema: [
-      {
-        type: "object",
-        properties: {
-          ignore: { type: "array", items: { type: "string" }, uniqueItems: true },
-        },
-        additionalProperties: false,
-      },
-    ],
-    defaultOptions: [{ ignore: [] }],
+    schema: [],
     messages: {
       arrow:
         "Arrow functions are only allowed in function bodies, as call arguments, as parameter defaults, and as object properties, and never in class fields. Write a function declaration or a method instead, and call `.bind(this)` explicitly if a bound `this` is truly needed.",
     },
   },
   create: (context) => {
-    if (isIgnored(context)) {
-      return {};
-    }
     const arrows: TSESTree.ArrowFunctionExpression[] = [];
     const borrowers = new Set<TSESTree.Node>();
     const borrowThis = (node: TSESTree.Node): void => {

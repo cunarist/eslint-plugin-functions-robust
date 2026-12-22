@@ -82,8 +82,7 @@ export default defineConfig({
 
 Rule ids use the `functions-robust/` prefix, e.g.
 `functions-robust/arrow-in-function-body`. Turn off `object-shorthand`, which
-asks for the opposite of `no-object-method-shorthand`. Only
-`arrow-in-function-body` takes an option, `ignore`, a list of file globs.
+asks for the opposite of `no-object-method-shorthand`.
 
 ## Configs and rules
 
