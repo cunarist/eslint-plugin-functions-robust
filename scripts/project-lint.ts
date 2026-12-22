@@ -81,6 +81,9 @@ const rules: DummyRuleMap = {
   // Single capital type parameters (`T`) are the naming preset's rule.
   "id-length": ["error", { exceptionPatterns: ["^[A-Z]$"] }],
 
+  // Off, duplicate of import-structure/no-duplicate-import-source used across our repos.
+  "eslint/no-duplicate-imports": "off",
+
   // Off: fights the AST types, whose nodes are mutable and whose `type` is
   // an enum imported only as a type.
   "typescript/no-unsafe-enum-comparison": "off",
