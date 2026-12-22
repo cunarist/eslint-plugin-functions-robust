@@ -23,30 +23,33 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.release.tag_name }} # the released tag, nothing else
+          ref: ${{ github.event.release.tag_name }} # the released tag, nothing newer
       - uses: voidzero-dev/setup-vp@v1.21.2
         with:
-          node-version: "24" # npm 11, which trusted publishing needs
+          node-version: "24" # a current Node.js for vp
           cache: false # never reuse a cache for a release build
           # Writes an .npmrc that reads its token from NODE_AUTH_TOKEN.
-          registry-url: https://registry.npmjs.org
+          registry-url: "https://registry.npmjs.org"
       - name: Check the tag matches the package version
         env:
           TAG: ${{ github.event.release.tag_name }}
         run: |
-          version="$(npm pkg get version | tr -d '"')"
+          version="$(jq -r .version package.json)"
           if [ "$TAG" != "v$version" ]; then
             echo "::error::Release tag $TAG does not match package.json version $version"
             exit 1
           fi
       # The build that gets published; the checks already passed in `ci`.
       - run: vp pack
-      # npm tries trusted publishing (OIDC) first. Until npm allows a trusted
-      # publisher on the package, which needs it to exist, the first release
-      # authenticates with the NPM_TOKEN secret. Delete the secret once trusted
-      # publishing is set up; with it unset, the token is empty and unused.
+      # The first release authenticates with the NPM_TOKEN repo secret, since
+      # npm allows a trusted publisher only on an existing package. Once
+      # trusted publishing is set up and the secret is deleted, the token is
+      # empty and pnpm publishes through OIDC (id-token: write) instead. pnpm
+      # supports npm trusted publishing and provenance, see
+      # https://pnpm.io/cli/publish#--provenance. The checkout is a detached
+      # tag, so the branch git checks are skipped.
       - name: Publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
-        run: npm publish --access public --provenance --tag "$DIST_TAG"
+        run: vp pm publish --no-git-checks --access public --provenance --tag "$DIST_TAG"
