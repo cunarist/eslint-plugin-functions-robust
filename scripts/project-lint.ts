@@ -20,7 +20,6 @@ import {
   noDuplicateInterfacesRule,
   noDuplicateTypesRule,
   noModifierPrivateRule,
-  noUselessTypeRule,
 } from "./project-lint-hugoalh-types.ts";
 import {
   noDuplicateTypeofsRule,
@@ -57,7 +56,6 @@ const rules: DummyRuleMap = {
   "project/no-nan": "error",
   "project/no-unsafe-number": "error",
   "project/no-useless-continue": "error",
-  "project/no-useless-type": "error",
 
   // Option tweaks. First, camelCase names: no `_` inside the name once
   // leading and trailing ones are trimmed, unless it has no lowercase ASCII
@@ -82,6 +80,9 @@ const rules: DummyRuleMap = {
   "max-params": ["error", { max: 4 }],
   // Single capital type parameters (`T`) are the naming preset's rule.
   "id-length": ["error", { exceptionPatterns: ["^[A-Z]$"] }],
+
+  // Off, duplicate of import-structure/no-duplicate-import-source used across our repos.
+  "eslint/no-duplicate-imports": "off",
 
   // Off: fights the AST types, whose nodes are mutable and whose `type` is
   // an enum imported only as a type.
@@ -216,7 +217,6 @@ const plugin: ProjectPlugin = {
     "no-nan": noNanRule,
     "no-unsafe-number": noUnsafeNumberRule,
     "no-useless-continue": noUselessContinueRule,
-    "no-useless-type": noUselessTypeRule,
   },
   configs: { project: { rules } },
 };
