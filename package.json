@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-functions-robust",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "ESLint and Oxlint rules that keep functions robust, with arrows for callbacks and object properties and declarations for the rest.",
   "keywords": [
     "eslint",
