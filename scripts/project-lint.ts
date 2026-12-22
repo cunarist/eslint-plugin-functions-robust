@@ -81,9 +81,6 @@ const rules: DummyRuleMap = {
   // Single capital type parameters (`T`) are the naming preset's rule.
   "id-length": ["error", { exceptionPatterns: ["^[A-Z]$"] }],
 
-  // Off, duplicate of import-structure/no-duplicate-import-source used across our repos.
-  "eslint/no-duplicate-imports": "off",
-
   // Off: fights the AST types, whose nodes are mutable and whose `type` is
   // an enum imported only as a type.
   "typescript/no-unsafe-enum-comparison": "off",
@@ -185,8 +182,6 @@ const nodeRules: DummyRuleMap = {
  */
 export const projectOverrides: OxlintOverride[] = [
   { files: ["vite.config.ts", "scripts/**"], rules: nodeRules },
-  // The rule registry imports every rule file by design.
-  { files: ["src/rules/index.ts"], rules: { "import/max-dependencies": "off" } },
   // `OxlintRunner.run` is a method signature so its widened `rule: unknown`
   // parameter stays bivariant against Oxlint's `RuleTester.run`.
   { files: ["src/testing/index.ts"], rules: { "typescript/method-signature-style": "off" } },
