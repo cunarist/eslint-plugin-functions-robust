@@ -8,6 +8,7 @@ const NAMESPACE = "functions-robust";
 const PUBLISHED_RULES: string[] = [
   "arrow-in-function-body",
   "no-bind-in-listener-removal",
+  "no-function-class-field",
   "object-function-style",
 ];
 

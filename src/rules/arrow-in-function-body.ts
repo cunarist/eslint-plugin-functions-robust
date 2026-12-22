@@ -5,38 +5,14 @@ import {
   type RobustRule,
   type RobustContext,
   docsUrl,
-  type FunctionParts,
   functionParts,
+  isPlainField,
+  methodText,
   runsAtLoad,
   isAllowedArrow,
   isPropertyName,
   visitArrowsBorrowingThis,
 } from "#helpers";
-
-/** A class field `name = () => ...` written as the method `name() {...}`. */
-function methodText(
-  context: RobustContext,
-  field: TSESTree.PropertyDefinition,
-  parts: FunctionParts,
-): string {
-  const source = context.sourceCode;
-  const head = source.text.slice(field.range[0], field.key.range[0]);
-  const name = source.getText(field.key);
-  return `${head}${parts.asyncKeyword}${name}${parts.typeParameters}(${parts.params})${parts.returnType} ${parts.body}`;
-}
-
-/** Whether the field is a plain `name = () => ...`, which a method can stand in for. */
-function isPlainField(field: TSESTree.PropertyDefinition): boolean {
-  return (
-    !field.computed &&
-    !field.readonly &&
-    !field.optional &&
-    !field.definite &&
-    !field.declare &&
-    !field.typeAnnotation &&
-    field.decorators.length === 0
-  );
-}
 
 /** Whether `const name = () => ...` can become a declaration without changing behavior. */
 function isHoistable(context: RobustContext, declarator: TSESTree.VariableDeclarator): boolean {
@@ -103,7 +79,7 @@ function fieldFix(
   if (parts === null) {
     return null;
   }
-  const text = methodText(context, field, parts);
+  const text = methodText(context.sourceCode, field, parts, false);
   return (fixer): RuleTextEdit => fixer.replaceText(field, text);
 }
 
