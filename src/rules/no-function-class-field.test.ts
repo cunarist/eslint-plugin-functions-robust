@@ -117,6 +117,44 @@ testRule("no-function-class-field", noFunctionClassFieldRule, {
     },
     { code: "class A { run = function () { return new.target; }; }", errors: [FIELD] },
 
+    // fixes a field when only another member is assigned
+    {
+      code: "class A { #other = 0; save = function () { return 1; }; reset() { this.other = 2; this.#other = 3; } }",
+      output:
+        "class A { #other = 0; save() { return 1; } reset() { this.other = 2; this.#other = 3; } }",
+      errors: [FIELD],
+    },
+
+    // reports without a fix for a field the class assigns to
+    {
+      code: "class A { save = function () { return 1; }; reset() { this.save = other; } }",
+      errors: [FIELD],
+    },
+    {
+      code: "class A { save = function () { return 1; }; reset() { this.save ??= other; } }",
+      errors: [FIELD],
+    },
+    {
+      code: "class A { save = function () { return 1; }; reset() { this.save += 1; } }",
+      errors: [FIELD],
+    },
+    {
+      code: "class A { save = function () { return 1; }; reset() { this.save--; } }",
+      errors: [FIELD],
+    },
+    {
+      code: "class A { save = function () { return 1; }; reset() { [this.save] = list; } }",
+      errors: [FIELD],
+    },
+    {
+      code: "class A { save = function () { return 1; }; reset() { this['save'] = other; } }",
+      errors: [FIELD],
+    },
+    {
+      code: "class A { #save = function () { return 1; }; reset() { this.#save = other; } }",
+      errors: [FIELD],
+    },
+
     // reports without a fix for a named function
     { code: "class A { run = function walk() { return 1; }; }", errors: [FIELD] },
 

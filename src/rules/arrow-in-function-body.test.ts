@@ -160,6 +160,34 @@ testRule("arrow-in-function-body", arrowInFunctionBodyRule, {
       errors: [ARROW, ARROW],
     },
 
+    // fixes a field when only another member is assigned
+    {
+      code: "class A { #other = 0; save = () => 1; reset() { this.other = 2; this.#other = 3; } }",
+      output:
+        "class A { #other = 0; save() { return 1; } reset() { this.other = 2; this.#other = 3; } }",
+      errors: [ARROW],
+    },
+
+    // reports a field the class assigns to without a fix, since a method cannot be assigned
+    {
+      code: "class A { save = () => 1; reset() { this.save = () => 2; } }",
+      errors: [ARROW],
+    },
+    { code: "class A { save = () => 1; reset() { this.save ??= other; } }", errors: [ARROW] },
+    { code: "class A { save = () => 1; reset() { this.save += 1; } }", errors: [ARROW] },
+    { code: "class A { save = () => 1; reset() { this.save++; } }", errors: [ARROW] },
+    { code: "class A { save = () => 1; reset() { [this.save] = list; } }", errors: [ARROW] },
+    { code: "class A { save = () => 1; reset() { ({ a: this.save } = obj); } }", errors: [ARROW] },
+    { code: "class A { save = () => 1; reset() { ({ ...this.save } = obj); } }", errors: [ARROW] },
+    { code: "class A { save = () => 1; reset() { for (this.save of list) {} } }", errors: [ARROW] },
+    { code: "class A { save = () => 1; reset() { this['save'] = other; } }", errors: [ARROW] },
+    {
+      code: "class A { save = () => 1; reset() { (this.save as any) = other; } }",
+      errors: [ARROW],
+    },
+    { code: "class A { #save = () => 1; reset() { this.#save = other; } }", errors: [ARROW] },
+    { code: "class A { #save = () => 1; reset() { [this.#save] = list; } }", errors: [ARROW] },
+
     // reports an arrow class field that uses this, super, or arguments without a fix
     { code: "class A { x = 1; handle = () => this.x; }", errors: [ARROW] },
     { code: "class A { handle = () => () => this.x; }", errors: [ARROW, ARROW] },
