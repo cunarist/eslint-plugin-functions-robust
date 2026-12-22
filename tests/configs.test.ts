@@ -9,6 +9,7 @@ const PUBLISHED_RULES: string[] = [
   "arrow-in-function-body",
   "no-bind-in-listener-removal",
   "no-function-class-field",
+  "no-function-this-assignment",
   "object-function-style",
 ];
 
