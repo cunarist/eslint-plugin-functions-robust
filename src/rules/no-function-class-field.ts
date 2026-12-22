@@ -10,6 +10,7 @@ import {
   type RobustContext,
   type RobustRule,
   thisOwner,
+  trackReassignedFields,
 } from "#helpers";
 
 /** A class field or accessor field. */
@@ -28,11 +29,13 @@ function methodFix(
   context: RobustContext,
   field: FunctionField,
   framed: Set<TSESTree.Node>,
+  isReassigned: (field: TSESTree.PropertyDefinition) => boolean,
 ): RuleFixer | null {
   const { value } = field;
   if (
     field.type !== "PropertyDefinition" ||
     !isPlainField(field) ||
+    isReassigned(field) ||
     value.id !== null ||
     framed.has(value)
   ) {
@@ -55,8 +58,8 @@ function methodFix(
  * shared. Arrow class fields are left to `arrow-in-function-body`.
  *
  * Fixes a plain field into a method, `run() {}`, `*items() {}` or
- * `async run() {}`, when the function has no name and its body does not use
- * `arguments` or `new.target`. `this` is fine, since a function expression
+ * `async run() {}`, when the function has no name, its body does not use
+ * `arguments` or `new.target`, and the class never assigns to `this.run`. `this` is fine, since a function expression
  * and a method both take it from the call. Anything else, including a static,
  * computed, readonly, optional, typed, decorated or `accessor`
  * field, is reported without a fix.
@@ -79,6 +82,7 @@ export const noFunctionClassFieldRule: RobustRule = {
   create: (context) => {
     const fields: FunctionField[] = [];
     const framed = new Set<TSESTree.Node>();
+    const reassigned = trackReassignedFields();
     const markFrame = (node: TSESTree.Node): void => {
       const owner = thisOwner(node);
       if (owner) {
@@ -91,6 +95,7 @@ export const noFunctionClassFieldRule: RobustRule = {
       }
     };
     return {
+      ...reassigned.visitors,
       PropertyDefinition: collect,
       AccessorProperty: collect,
       MetaProperty: (node: TSESTree.MetaProperty): void => {
@@ -105,7 +110,7 @@ export const noFunctionClassFieldRule: RobustRule = {
       },
       "Program:exit": (): void => {
         for (const field of fields) {
-          const fix = methodFix(context, field, framed);
+          const fix = methodFix(context, field, framed, reassigned.isReassigned);
           context.report({ node: field.value, messageId: "field", ...(fix ? { fix } : {}) });
         }
       },

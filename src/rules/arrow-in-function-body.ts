@@ -9,6 +9,7 @@ import {
   isPlainField,
   methodText,
   runsAtLoad,
+  trackReassignedFields,
   isAllowedArrow,
   isPropertyName,
   visitArrowsBorrowingThis,
@@ -70,9 +71,15 @@ function declarationFix(
 function fieldFix(
   context: RobustContext,
   arrow: TSESTree.ArrowFunctionExpression,
+  isReassigned: (field: TSESTree.PropertyDefinition) => boolean,
 ): RuleFixer | null {
   const field = arrow.parent;
-  if (field.type !== "PropertyDefinition" || field.value !== arrow || !isPlainField(field)) {
+  if (
+    field.type !== "PropertyDefinition" ||
+    field.value !== arrow ||
+    !isPlainField(field) ||
+    isReassigned(field)
+  ) {
     return null;
   }
   const parts = functionParts(context.sourceCode, field, arrow);
@@ -98,7 +105,8 @@ function fieldFix(
  * prototype. An arrow field also cannot be overridden through `super` and does
  * not show up on the prototype.
  *
- * Fixes a field that does not use `this` into a method, and a module-level
+ * Fixes a field that does not use `this` into a method, unless the class assigns
+ * to it as `this.name` or `this.#name`, and a module-level
  * `const f = () => ...` into a function declaration when no code that runs at
  * load calls `f` before it. Reports everything else without a fix.
  */
@@ -120,12 +128,14 @@ export const arrowInFunctionBodyRule: RobustRule = {
   create: (context) => {
     const arrows: TSESTree.ArrowFunctionExpression[] = [];
     const borrowers = new Set<TSESTree.Node>();
+    const reassigned = trackReassignedFields();
     const borrowThis = (node: TSESTree.Node): void => {
       visitArrowsBorrowingThis(node, (arrow) => {
         borrowers.add(arrow);
       });
     };
     return {
+      ...reassigned.visitors,
       ArrowFunctionExpression: (node: TSESTree.ArrowFunctionExpression): void => {
         arrows.push(node);
       },
@@ -144,7 +154,7 @@ export const arrowInFunctionBodyRule: RobustRule = {
           }
           const fix = borrowers.has(arrow)
             ? null
-            : (fieldFix(context, arrow) ?? declarationFix(context, arrow));
+            : (fieldFix(context, arrow, reassigned.isReassigned) ?? declarationFix(context, arrow));
           context.report({ node: arrow, messageId: "arrow", ...(fix ? { fix } : {}) });
         }
       },
