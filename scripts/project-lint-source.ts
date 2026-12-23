@@ -54,6 +54,41 @@ const READONLY_COLLECTIONS: Set<string> = new Set<string>([
   "ReadonlySet",
 ]);
 
+/** Whether a name is one of the banned collection types. */
+function isReadonlyCollection(name: string): boolean {
+  return READONLY_COLLECTIONS.has(name);
+}
+
+/** Whether a node is `globalThis`. */
+function isGlobalThis(node: TSESTree.Node): boolean {
+  return node.type === "Identifier" && node.name === "globalThis";
+}
+
+/** Whether a type reference's name is a banned type, bare or on `globalThis`. */
+function isBannedTypeName(typeName: TSESTree.EntityName): boolean {
+  if (typeName.type === "Identifier") {
+    return isReadonlyCollection(typeName.name);
+  }
+  return (
+    typeName.type === "TSQualifiedName" &&
+    isGlobalThis(typeName.left) &&
+    isReadonlyCollection(typeName.right.name)
+  );
+}
+
+/** Whether an `extends` or `implements` expression is a banned type, bare or on `globalThis`. */
+function isBannedHeritage(expression: TSESTree.Expression): boolean {
+  if (expression.type === "Identifier") {
+    return isReadonlyCollection(expression.name);
+  }
+  return (
+    expression.type === "MemberExpression" &&
+    isGlobalThis(expression.object) &&
+    expression.property.type === "Identifier" &&
+    isReadonlyCollection(expression.property.name)
+  );
+}
+
 /** A node that carries a `readonly` modifier. */
 type ReadonlyModifierNode =
   | TSESTree.PropertyDefinition
@@ -65,7 +100,8 @@ type ReadonlyModifierNode =
 /**
  * `restricted-types` - bans the TypeScript `readonly` modifier and the
  * `readonly` type operator (`readonly T[]`), and the `ReadonlyArray`,
- * `ReadonlyMap` and `ReadonlySet` types.
+ * `ReadonlyMap` and `ReadonlySet` types, also as `globalThis.X` or in an
+ * `extends` or `implements` clause.
  */
 export const restrictedTypesRule: ProjectRule = {
   meta: {
@@ -79,6 +115,11 @@ export const restrictedTypesRule: ProjectRule = {
   create: (context) => {
     function checkModifier(node: ReadonlyModifierNode): void {
       if (node.readonly) {
+        context.report({ node, messageId: "readonly" });
+      }
+    }
+    function checkHeritage(node: TSESTree.TSInterfaceHeritage | TSESTree.TSClassImplements): void {
+      if (isBannedHeritage(node.expression)) {
         context.report({ node, messageId: "readonly" });
       }
     }
@@ -99,10 +140,12 @@ export const restrictedTypesRule: ProjectRule = {
         }
       },
       TSTypeReference: (node: TSESTree.TSTypeReference): void => {
-        if (node.typeName.type === "Identifier" && READONLY_COLLECTIONS.has(node.typeName.name)) {
+        if (isBannedTypeName(node.typeName)) {
           context.report({ node, messageId: "readonly" });
         }
       },
+      TSInterfaceHeritage: checkHeritage,
+      TSClassImplements: checkHeritage,
     };
   },
 };
