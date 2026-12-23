@@ -47,6 +47,13 @@ export const noDisableCommentsRule: ProjectRule = {
   }),
 };
 
+/** The collection types that `restricted-types` bans, for `T[]`, `Map` and `Set`. */
+const READONLY_COLLECTIONS: Set<string> = new Set<string>([
+  "ReadonlyArray",
+  "ReadonlyMap",
+  "ReadonlySet",
+]);
+
 /** A node that carries a `readonly` modifier. */
 type ReadonlyModifierNode =
   | TSESTree.PropertyDefinition
@@ -57,14 +64,17 @@ type ReadonlyModifierNode =
 
 /**
  * `restricted-types` - bans the TypeScript `readonly` modifier and the
- * `readonly` type operator (`readonly T[]`).
+ * `readonly` type operator (`readonly T[]`), and the `ReadonlyArray`,
+ * `ReadonlyMap` and `ReadonlySet` types.
  */
 export const restrictedTypesRule: ProjectRule = {
   meta: {
     type: "suggestion",
-    docs: { description: "Disallow the readonly keyword" },
+    docs: { description: "Disallow the readonly keyword and the Readonly collection types" },
     schema: [],
-    messages: { readonly: "Do not use the readonly keyword." },
+    messages: {
+      readonly: "Do not use the readonly keyword or ReadonlyArray, ReadonlyMap and ReadonlySet.",
+    },
   },
   create: (context) => {
     function checkModifier(node: ReadonlyModifierNode): void {
@@ -85,6 +95,11 @@ export const restrictedTypesRule: ProjectRule = {
       },
       TSTypeOperator: (node: TSESTree.TSTypeOperator): void => {
         if (node.operator === "readonly") {
+          context.report({ node, messageId: "readonly" });
+        }
+      },
+      TSTypeReference: (node: TSESTree.TSTypeReference): void => {
+        if (node.typeName.type === "Identifier" && READONLY_COLLECTIONS.has(node.typeName.name)) {
           context.report({ node, messageId: "readonly" });
         }
       },

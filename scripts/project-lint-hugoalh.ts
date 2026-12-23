@@ -16,7 +16,7 @@ import type { TSESTree } from "@typescript-eslint/types";
 import type { ProjectRule } from "./project-lint-types.ts";
 
 /** The globals `no-nan` sees through, as in `globalThis.Number.NaN`. */
-const GLOBAL_NAMES: ReadonlySet<string> = new Set<string>(["globalThis", "self", "window"]);
+const GLOBAL_NAMES: Set<string> = new Set<string>(["globalThis", "self", "window"]);
 
 /** A loop statement, whose last `continue` `no-useless-continue` checks. */
 type LoopStatement =
