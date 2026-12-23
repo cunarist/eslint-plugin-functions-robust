@@ -13,16 +13,10 @@ import type { TSESTree } from "@typescript-eslint/types";
 import type { ProjectRule } from "./project-lint-types.ts";
 
 /** Node keys that say where a node is, not what it is, in ESLint and Oxlint. */
-const POSITION_KEYS: ReadonlySet<string> = new Set<string>([
-  "parent",
-  "range",
-  "loc",
-  "start",
-  "end",
-]);
+const POSITION_KEYS: Set<string> = new Set<string>(["parent", "range", "loc", "start", "end"]);
 
 /** Node types whose member lists mean the same in any order. */
-const UNORDERED_TYPES: ReadonlySet<string> = new Set<string>([
+const UNORDERED_TYPES: Set<string> = new Set<string>([
   "TSInterfaceBody",
   "TSTypeLiteral",
   "TSUnionType",
