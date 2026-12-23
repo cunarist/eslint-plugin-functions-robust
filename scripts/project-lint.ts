@@ -2,7 +2,7 @@
  * `project` - lint rules this repository holds its own source to that are not
  * part of the published plugin: the rule list in `configs.project`, and its
  * own rules, each in a flat `scripts/project-lint-*.ts` file:
- * `prefer-ascii` and `no-disable-comments` (`project-lint-source.ts`),
+ * `prefer-ascii`, `no-disable-comments` and `restricted-types` (`project-lint-source.ts`),
  * `no-asset-imports` (`project-lint-modules.ts`), and ports of the hugoalh
  * `recommended` rules Oxlint lacks (`project-lint-hugoalh.ts`,
  * `project-lint-hugoalh-types.ts`).
@@ -30,7 +30,11 @@ import {
 } from "./project-lint-hugoalh.ts";
 import type { ProjectRule } from "./project-lint-types.ts";
 import { noAssetImportsRule } from "./project-lint-modules.ts";
-import { noDisableCommentsRule, preferAsciiRule } from "./project-lint-source.ts";
+import {
+  noDisableCommentsRule,
+  preferAsciiRule,
+  restrictedTypesRule,
+} from "./project-lint-source.ts";
 
 /**
  * This repository's own rule list, spread by `vite.config.ts` after the
@@ -46,6 +50,7 @@ const rules: DummyRuleMap = {
   // Deno's `prefer-ascii`, which also covers hugoalh's
   // `prefer-ascii-identifier`.
   "project/prefer-ascii": "error",
+  "project/restricted-types": "error",
   // Ports of the hugoalh `recommended` rules with no Oxlint built-in, under
   // their hugoalh names.
   "project/no-duplicate-interfaces": "error",
@@ -91,13 +96,13 @@ const rules: DummyRuleMap = {
   "typescript/no-unsafe-enum-comparison": "off",
 
   // Off, collides with this repo's or the published plugin's conventions.
-  // Collides with mutable AST nodes.
+  // `restricted-types` bans `readonly`, which these would ask for.
   "typescript/prefer-readonly-parameter-types": "off",
   // Collides with functions-robust/object-function-style, which asks for the opposite.
   "object-shorthand": "off",
   // Collides with plain TypeScript classes: no `public` noise.
   "typescript/explicit-member-accessibility": "off",
-  // Collides with mutable private state the code writes on purpose.
+  // `restricted-types` bans `readonly`, which these would ask for.
   "typescript/prefer-readonly": "off",
   // Collides with plain object types.
   "typescript/consistent-indexed-object-style": "off",
@@ -209,6 +214,7 @@ const plugin: ProjectPlugin = {
     "no-disable-comments": noDisableCommentsRule,
     "no-asset-imports": noAssetImportsRule,
     "prefer-ascii": preferAsciiRule,
+    "restricted-types": restrictedTypesRule,
     "no-duplicate-interfaces": noDuplicateInterfacesRule,
     "no-duplicate-typeofs": noDuplicateTypeofsRule,
     "no-duplicate-types": noDuplicateTypesRule,

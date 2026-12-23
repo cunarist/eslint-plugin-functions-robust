@@ -1,6 +1,6 @@
 /**
- * The `project` plugin's rules that read a file's raw text and comments:
- * `prefer-ascii` and `no-disable-comments`.
+ * The `project` plugin's rules that read a file's raw text, comments and modifiers:
+ * `prefer-ascii`, `no-disable-comments` and `restricted-types`.
  *
  * @module
  */
@@ -45,6 +45,51 @@ export const noDisableCommentsRule: ProjectRule = {
       }
     },
   }),
+};
+
+/** A node that carries a `readonly` modifier. */
+type ReadonlyModifierNode =
+  | TSESTree.PropertyDefinition
+  | TSESTree.TSAbstractPropertyDefinition
+  | TSESTree.TSIndexSignature
+  | TSESTree.TSParameterProperty
+  | TSESTree.TSPropertySignature;
+
+/**
+ * `restricted-types` - bans the TypeScript `readonly` modifier and the
+ * `readonly` type operator (`readonly T[]`).
+ */
+export const restrictedTypesRule: ProjectRule = {
+  meta: {
+    type: "suggestion",
+    docs: { description: "Disallow the readonly keyword" },
+    schema: [],
+    messages: { readonly: "Do not use the readonly keyword." },
+  },
+  create: (context) => {
+    function checkModifier(node: ReadonlyModifierNode): void {
+      if (node.readonly) {
+        context.report({ node, messageId: "readonly" });
+      }
+    }
+    return {
+      PropertyDefinition: checkModifier,
+      TSAbstractPropertyDefinition: checkModifier,
+      TSIndexSignature: checkModifier,
+      TSParameterProperty: checkModifier,
+      TSPropertySignature: checkModifier,
+      TSMappedType: (node: TSESTree.TSMappedType): void => {
+        if (node.readonly === true || node.readonly === "+") {
+          context.report({ node, messageId: "readonly" });
+        }
+      },
+      TSTypeOperator: (node: TSESTree.TSTypeOperator): void => {
+        if (node.operator === "readonly") {
+          context.report({ node, messageId: "readonly" });
+        }
+      },
+    };
+  },
 };
 
 /**
