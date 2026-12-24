@@ -18,8 +18,11 @@ EslintRuleTester.describe = describe;
 EslintRuleTester.it = it;
 EslintRuleTester.itOnly = it.only;
 
+/** The body of a suite, which returns nothing. */
+type SuiteBody = () => void;
+
 /** Oxlint's `describe` hook takes a title and a body and returns nothing. */
-function describeSuite(text: string, fn: () => void): void {
+function describeSuite(text: string, fn: SuiteBody): void {
   describe(text, fn);
 }
 

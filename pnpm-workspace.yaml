@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+  - eslint-plugin-explicit-types
+  - eslint-plugin-import-structure
+  - eslint-plugin-lit-robust
+  - eslint-plugin-functions-robust

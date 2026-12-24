@@ -87,14 +87,30 @@ export function usesOwnArguments(context: RobustContext, node: KeywordFunction):
   const scope = context.sourceCode.scopeManager?.acquire(node, true);
   return !scope || readsArguments(scope);
 }
+
+/** Keeps the function when it is a `function` nested in a function body. */
+export type CollectFunction = (node: KeywordFunction) => void;
+
+/** Records that the function owning this `this` or `new.target` reads its own frame. */
+export type MarkFrame = (node: TSESTree.Node) => void;
+
+/** A nested function, with whether it reads its own `this` or `new.target`. */
+export interface NestedFunctionEntry {
+  node: KeywordFunction;
+  ownFrame: boolean;
+}
+
+/** Lists each nested function. */
+export type ListEntries = () => NestedFunctionEntry[];
+
 /** The nested functions in a file, gathered while it is walked. */
 export interface NestedFunctions {
   /** Keeps the function when it is a `function` nested in a function body. */
-  collect: (node: KeywordFunction) => void;
+  collect: CollectFunction;
   /** Records that the function owning this `this` or `new.target` reads its own frame. */
-  markFrame: (node: TSESTree.Node) => void;
+  markFrame: MarkFrame;
   /** Each nested function, with whether it reads its own `this` or `new.target`. */
-  entries: () => { node: KeywordFunction; ownFrame: boolean }[];
+  entries: ListEntries;
 }
 
 /** Gathers the nested functions of a file and which of them read their own `this` or `new.target`. */

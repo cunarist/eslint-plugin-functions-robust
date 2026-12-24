@@ -102,12 +102,15 @@ function assignedThisMembers(target: TSESTree.Node, names: string[]): void {
   }
 }
 
+/** Tells whether a class body assigns to a field's `this.<name>`. */
+export type IsReassigned = (field: TSESTree.PropertyDefinition) => boolean;
+
 /** The names `this.<name>` is assigned to in a class body, kept per class body. */
 export interface ReassignedFields {
   /** Visitors that a rule merges into its own, which record every assignment to `this.<name>`. */
   visitors: RuleVisitor;
   /** Whether the class body assigns to `this.<name>` or `this.#<name>` for the field's name. */
-  isReassigned: (field: TSESTree.PropertyDefinition) => boolean;
+  isReassigned: IsReassigned;
 }
 
 /**
