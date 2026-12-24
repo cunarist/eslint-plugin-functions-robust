@@ -10,6 +10,7 @@ import {
   methodText,
   runsAtLoad,
   trackReassignedFields,
+  type IsReassigned,
   isAllowedArrow,
   isPropertyName,
   visitArrowsBorrowingThis,
@@ -76,7 +77,7 @@ function declarationFix(
 function fieldFix(
   context: RobustContext,
   arrow: TSESTree.ArrowFunctionExpression,
-  isReassigned: (field: TSESTree.PropertyDefinition) => boolean,
+  isReassigned: IsReassigned,
 ): RuleFixer | null {
   const field = arrow.parent;
   if (

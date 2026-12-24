@@ -117,14 +117,14 @@ export function isAllowedArrow(arrow: TSESTree.ArrowFunctionExpression): boolean
   return isCallArgument(arrow) || isDefaultParameter(arrow) || isObjectPropertyValue(arrow);
 }
 
+/** Receives each arrow passed on the way up. */
+export type VisitArrow = (arrow: TSESTree.ArrowFunctionExpression) => void;
+
 /**
  * The nearest enclosing node that gives `this` its meaning, passing through
  * arrows, which borrow it. Every arrow passed on the way is handed to `visit`.
  */
-export function visitArrowsBorrowingThis(
-  node: TSESTree.Node,
-  visit: (arrow: TSESTree.ArrowFunctionExpression) => void,
-): void {
+export function visitArrowsBorrowingThis(node: TSESTree.Node, visit: VisitArrow): void {
   let child: TSESTree.Node = node;
   for (let current: TSESTree.Node | undefined = node.parent; current; current = current.parent) {
     if (current.type === "ArrowFunctionExpression") {

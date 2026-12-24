@@ -8,11 +8,14 @@ import type {
 } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/types";
 
+/** Tells whether a use assigns to its variable. */
+export type IsWrite = () => boolean;
+
 /** One use of a variable, as both hosts' scope managers record it. */
 export interface ScopeReference {
   identifier: TSESTree.Node;
   /** Whether the use assigns to the variable. */
-  isWrite: () => boolean;
+  isWrite: IsWrite;
 }
 
 /** The scope a variable is declared in, e.g. `module` or `function`. */
@@ -33,11 +36,14 @@ export interface GlobalScope {
   through: ScopeReference[];
 }
 
+/** Looks up the scope a node opens, the innermost one when `inner` is set. */
+export type AcquireScope = (node: TSESTree.Node, inner?: boolean) => Scope | null;
+
 /** A host's scope analysis, as far as the rules read it. */
 export interface ScopeManager {
   globalScope: GlobalScope | null;
   /** The scope the node opens, the innermost one when `inner` is set, or `null`. */
-  acquire: (node: TSESTree.Node, inner?: boolean) => Scope | null;
+  acquire: AcquireScope;
 }
 
 /** A declared name with every place it is declared and used. */
@@ -48,15 +54,24 @@ export interface ScopeVariable {
   references: ScopeReference[];
 }
 
+/** Lists the variables a node declares. */
+export type GetDeclaredVariables = (node: TSESTree.Node) => ScopeVariable[];
+
+/** Lists every comment in the file. */
+export type GetAllComments = () => TSESTree.Comment[];
+
+/** Reads the text of a node, or of the whole file when none is given. */
+export type GetText = (node?: TSESTree.Node) => string;
+
 /**
  * The source code both hosts hand a TypeScript rule: its text, plus the scope
  * lookup ESLint and Oxlint each implement on it.
  */
 export interface RobustSourceCode extends TextSourceCode {
   scopeManager: ScopeManager | null;
-  getDeclaredVariables: (node: TSESTree.Node) => ScopeVariable[];
-  getAllComments: () => TSESTree.Comment[];
-  getText: (node?: TSESTree.Node) => string;
+  getDeclaredVariables: GetDeclaredVariables;
+  getAllComments: GetAllComments;
+  getText: GetText;
 }
 
 /** The context a rule's `create` receives. */

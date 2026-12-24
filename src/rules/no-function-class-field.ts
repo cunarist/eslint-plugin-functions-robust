@@ -11,6 +11,7 @@ import {
   type RobustRule,
   thisOwner,
   trackReassignedFields,
+  type IsReassigned,
 } from "#helpers";
 
 /** A class field or accessor field. */
@@ -29,7 +30,7 @@ function methodFix(
   context: RobustContext,
   field: FunctionField,
   framed: Set<TSESTree.Node>,
-  isReassigned: (field: TSESTree.PropertyDefinition) => boolean,
+  isReassigned: IsReassigned,
 ): RuleFixer | null {
   const { value } = field;
   if (

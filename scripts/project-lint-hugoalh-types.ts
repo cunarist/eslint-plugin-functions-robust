@@ -61,10 +61,13 @@ function serialize(value: unknown): string {
   return `{${parts.join(",")}}`;
 }
 
+/** Narrows a node to a declaration type. */
+type MatchesDeclaration<T extends TSESTree.Node> = (node: TSESTree.Node) => node is T;
+
 /** The top-level declarations in a block, exported or not, that `matches`. */
 function declarationsOf<T extends TSESTree.Node>(
   statements: TSESTree.Node[],
-  matches: (node: TSESTree.Node) => node is T,
+  matches: MatchesDeclaration<T>,
 ): T[] {
   const found: T[] = [];
   for (const statement of statements) {
@@ -87,8 +90,11 @@ function isTypeAlias(node: TSESTree.Node): node is TSESTree.TSTypeAliasDeclarati
   return node.type === "TSTypeAliasDeclaration";
 }
 
+/** Derives the key a node is grouped by. */
+type KeyOf<T> = (node: T) => string;
+
 /** Groups nodes by a key and returns the groups with more than one node. */
-function duplicateGroups<T>(nodes: T[], keyOf: (node: T) => string): T[][] {
+function duplicateGroups<T>(nodes: T[], keyOf: KeyOf<T>): T[][] {
   const groups = Map.groupBy(nodes, keyOf);
   return [...groups.values()].filter((group) => group.length > 1);
 }
