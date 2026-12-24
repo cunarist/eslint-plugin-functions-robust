@@ -11,11 +11,21 @@ import type { TSESTree } from "@typescript-eslint/types";
 /** One use of a variable, as both hosts' scope managers record it. */
 export interface ScopeReference {
   identifier: TSESTree.Node;
+  /** Whether the use assigns to the variable. */
+  isWrite: () => boolean;
 }
 
 /** The scope a variable is declared in, e.g. `module` or `function`. */
 export interface Scope {
   type: string;
+  /** Whether code in the scope runs in strict mode. */
+  isStrict: boolean;
+  /** The node that opens the scope. */
+  block: TSESTree.Node;
+  /** Every reference written directly in the scope. */
+  references: ScopeReference[];
+  /** The scopes nested directly in this one. */
+  childScopes: Scope[];
 }
 
 /** A host's global scope, whose `through` lists every reference left unresolved. */
@@ -26,6 +36,8 @@ export interface GlobalScope {
 /** A host's scope analysis, as far as the rules read it. */
 export interface ScopeManager {
   globalScope: GlobalScope | null;
+  /** The scope the node opens, the innermost one when `inner` is set, or `null`. */
+  acquire: (node: TSESTree.Node, inner?: boolean) => Scope | null;
 }
 
 /** A declared name with every place it is declared and used. */

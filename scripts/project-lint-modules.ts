@@ -64,17 +64,17 @@ export const noAssetImportsRule: ProjectRule = {
     },
   },
   create: (context) => {
-    function checkSource(source: TSESTree.StringLiteral): void {
+    const checkSource = (source: TSESTree.StringLiteral): void => {
       if (isAssetSource(source.value)) {
         context.report({ node: source, messageId: "extension" });
       }
-    }
-    function checkDeclaration(
+    };
+    const checkDeclaration = (
       node:
         | TSESTree.ImportDeclaration
         | TSESTree.ExportNamedDeclaration
         | TSESTree.ExportAllDeclaration,
-    ): void {
+    ): void => {
       if (node.source === null) {
         return;
       }
@@ -82,7 +82,7 @@ export const noAssetImportsRule: ProjectRule = {
       if (node.attributes.length > 0) {
         context.report({ node, messageId: "attributes" });
       }
-    }
+    };
     return {
       ImportDeclaration: checkDeclaration,
       ExportNamedDeclaration: checkDeclaration,

@@ -203,7 +203,7 @@ export const noUselessContinueRule: ProjectRule = {
     },
   },
   create: (context) => {
-    function check(node: LoopStatement): void {
+    const check = (node: LoopStatement): void => {
       const found = trailingContinue(node);
       if (found !== null) {
         context.report({
@@ -214,7 +214,7 @@ export const noUselessContinueRule: ProjectRule = {
             : {}),
         });
       }
-    }
+    };
     return {
       DoWhileStatement: check,
       ForInStatement: check,
