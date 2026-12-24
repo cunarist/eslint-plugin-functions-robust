@@ -113,16 +113,18 @@ export const restrictedTypesRule: ProjectRule = {
     },
   },
   create: (context) => {
-    function checkModifier(node: ReadonlyModifierNode): void {
+    const checkModifier = (node: ReadonlyModifierNode): void => {
       if (node.readonly) {
         context.report({ node, messageId: "readonly" });
       }
-    }
-    function checkHeritage(node: TSESTree.TSInterfaceHeritage | TSESTree.TSClassImplements): void {
+    };
+    const checkHeritage = (
+      node: TSESTree.TSInterfaceHeritage | TSESTree.TSClassImplements,
+    ): void => {
       if (isBannedHeritage(node.expression)) {
         context.report({ node, messageId: "readonly" });
       }
-    }
+    };
     return {
       PropertyDefinition: checkModifier,
       TSAbstractPropertyDefinition: checkModifier,

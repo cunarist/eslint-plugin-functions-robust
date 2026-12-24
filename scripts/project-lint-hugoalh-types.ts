@@ -113,7 +113,7 @@ export const noDuplicateInterfacesRule: ProjectRule = {
     },
   },
   create: (context) => {
-    function check(statements: TSESTree.Node[]): void {
+    const check = (statements: TSESTree.Node[]): void => {
       const nodes = declarationsOf(statements, isInterface);
       for (const node of duplicateGroups(nodes, interfaceShape).flat()) {
         context.report({ node, messageId: "sameShape" });
@@ -121,7 +121,7 @@ export const noDuplicateInterfacesRule: ProjectRule = {
       for (const node of duplicateGroups(nodes, (each) => each.id.name).flat()) {
         context.report({ node, messageId: "sameName", data: { name: node.id.name } });
       }
-    }
+    };
     return {
       BlockStatement: (node: TSESTree.BlockStatement): void => {
         check(node.body);
@@ -142,12 +142,12 @@ export const noDuplicateTypesRule: ProjectRule = {
     messages: { sameShape: "Found multiple types with the same shape, possibly mergeable." },
   },
   create: (context) => {
-    function check(statements: TSESTree.Node[]): void {
+    const check = (statements: TSESTree.Node[]): void => {
       const nodes = declarationsOf(statements, isTypeAlias);
       for (const node of duplicateGroups(nodes, (each) => serialize(each.typeAnnotation)).flat()) {
         context.report({ node, messageId: "sameShape" });
       }
-    }
+    };
     return {
       BlockStatement: (node: TSESTree.BlockStatement): void => {
         check(node.body);
@@ -172,12 +172,12 @@ export const noModifierPrivateRule: ProjectRule = {
     messages: { private: "Use a # private name instead of the private modifier." },
   },
   create: (context) => {
-    function check(node: AccessibilityCarrier): void {
+    const check = (node: AccessibilityCarrier): void => {
       const isConstructor = node.type === "MethodDefinition" && node.kind === "constructor";
       if (node.accessibility === "private" && !isConstructor) {
         context.report({ node, messageId: "private" });
       }
-    }
+    };
     return {
       AccessorProperty: check,
       MethodDefinition: check,
