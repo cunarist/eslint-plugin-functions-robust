@@ -100,12 +100,14 @@ A nested function that reads its own `this`, `arguments` or `new.target` cannot 
 
 - An arrow class field that does not use `this`, `super`, or `arguments` becomes a method.
 - A module-level `const f = () => ...` becomes `function f() {...}` when no code that runs at load calls `f` before it, since a function declaration is hoisted and a `const` is not.
-- A nested `function f() {...}` becomes `const f = () => {...};` and an anonymous nested function expression becomes an arrow, when the function does not use its own `this`, `arguments` or `new.target`, even through a nested arrow.
+- A nested `function f() {...}` becomes `const f = () => {...};` and an anonymous nested function expression becomes an arrow, when the function does not use its own `this`, `arguments` or `new.target`, even through a nested arrow. A function that escapes, for example by being returned, is fixed too, so a caller that uses it with `new` must be checked by hand.
 
 A nested function is reported with no fix when
 
-- `f` is referenced before its declaration, since a `const` is not hoisted
-- `f` is assigned, declared twice, has TypeScript overload signatures, or is used as a constructor with `new f`, `f.prototype` or `instanceof f`
+- `f` is referenced before its declaration, or from another nested function declaration that is hoisted and may run first, since a `const` is not hoisted
+- `f` sits in a `switch` case, where a jump to a later case skips the declaration
+- `f` is assigned, declared twice, has TypeScript overload signatures, or is used as a constructor with `new f`, `f.prototype` or `instanceof f`, and the same goes for a variable an anonymous function expression initializes
+- the function calls `eval` directly, which can read its own `this` and `arguments`, or has two parameters with the same name
 - the function expression has a name, which is its own binding and its `name`
 - an arrow would need parentheses where the function expression stands, such as `a || function () {}`
 - the function declares a `this` parameter or an `asserts` return type, or a comment outside its body would be lost

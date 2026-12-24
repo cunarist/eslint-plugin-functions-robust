@@ -8,3 +8,4 @@ export type * from "./rule.ts";
 export * from "./arrow.ts";
 export * from "./field.ts";
 export * from "./nested-function.ts";
+export * from "./nested-function-fix.ts";

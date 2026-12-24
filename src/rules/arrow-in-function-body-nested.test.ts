@@ -90,11 +90,6 @@ testRule("arrow-in-function-body", arrowInFunctionBodyRule, {
       errors: [FUNCTION],
     },
     {
-      code: '"use strict";\nfunction a() { switch (x) { case 1: function b() {} b(); } }',
-      output: '"use strict";\nfunction a() { switch (x) { case 1: const b = () => {}; b(); } }',
-      errors: [FUNCTION],
-    },
-    {
       code: "function a() { function b() { function c() {} c(); } b(); }",
       output: "function a() { const b = () => { function c() {} c(); }; b(); }",
       errors: [FUNCTION, FUNCTION],

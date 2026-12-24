@@ -69,6 +69,34 @@ testRule("arrow-in-function-body", arrowInFunctionBodyRule, {
       errors: [FUNCTION, FUNCTION],
     },
 
+    // reports a nested function a hoisted declaration may call before it is defined
+    {
+      code: "function outer() { return run(); function helper() { return 1; } function run() { return helper(); } }",
+      errors: [FUNCTION, FUNCTION],
+    },
+
+    // reports a function in a switch case, where a jump to a later case skips it
+    {
+      code: '"use strict";\nfunction a(x: number) { switch (x) { case 1: function g() { return 1; } break; case 2: return g(); } }',
+      errors: [FUNCTION],
+    },
+
+    // reports a function that calls eval directly, which reads its own frame
+    {
+      code: "function outer() { return function () { return eval('this'); }; }",
+      errors: [OWN_FRAME],
+    },
+    {
+      code: "function outer() { return function () { return () => eval('x'); }; }",
+      errors: [OWN_FRAME],
+    },
+
+    // reports an anonymous function stored in a variable used as a constructor
+    {
+      code: "function outer() { const C = function () {}; C.prototype.x = 1; return new C(); }",
+      errors: [FUNCTION],
+    },
+
     // reports a nested function an arrow cannot stand in for without a fix
     { code: "function outer() { function inner() {} inner = other; }", errors: [FUNCTION] },
     { code: "function outer() { function Inner() {} return new Inner(); }", errors: [FUNCTION] },
