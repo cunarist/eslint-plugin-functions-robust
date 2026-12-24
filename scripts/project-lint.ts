@@ -62,7 +62,7 @@ const rules: DummyRuleMap = {
   "project/no-unsafe-number": "error",
   "project/no-useless-continue": "error",
   // hugoalh's `no-enum` and `no-inline-function-types`, from explicit-types
-  // alone: its other rules target app code, not this plugin's AST-typed
+  // alone, since its other rules target app code, not this plugin's AST-typed
   // sources.
   "explicit-types/no-enum": "error",
   "explicit-types/no-inline-function-types": "error",

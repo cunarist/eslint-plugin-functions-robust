@@ -87,6 +87,7 @@ export function usesOwnArguments(context: RobustContext, node: KeywordFunction):
   const scope = context.sourceCode.scopeManager?.acquire(node, true);
   return !scope || readsArguments(scope);
 }
+
 /** Keeps the function when it is a `function` nested in a function body. */
 export type CollectFunction = (node: KeywordFunction) => void;
 

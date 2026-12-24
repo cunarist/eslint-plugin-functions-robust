@@ -5,12 +5,8 @@
  */
 
 import type { Position, RuleDefinition } from "@eslint/core";
-import type { TSESTree } from "@typescript-eslint/types";
 
 import type { RobustRuleBaseTypes, RobustSourceCode } from "#helpers";
-
-/** Lists every comment in the file. */
-export type GetAllComments = () => TSESTree.Comment[];
 
 /** Maps an index in the source text to its position. */
 export type GetLocFromIndex = (index: number) => Position;
@@ -20,7 +16,6 @@ export type GetLocFromIndex = (index: number) => Position;
  * position lookup both hosts provide.
  */
 export interface ProjectSourceCode extends RobustSourceCode {
-  getAllComments: GetAllComments;
   getLocFromIndex: GetLocFromIndex;
 }
 
