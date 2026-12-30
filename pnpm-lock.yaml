@@ -28,8 +28,8 @@ importers:
         specifier: ^3.7.1
         version: 3.7.1(eslint@9.39.5(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0-rc.5)(typescript@6.0.3)
       eslint-plugin-explicit-types:
-        specifier: ^0.11.0
-        version: 0.11.0(eslint@9.39.5(supports-color@7.2.0))
+        specifier: ^0.12.0
+        version: 0.12.0(eslint@9.39.5(supports-color@7.2.0))
       vite-plus:
         specifier: ^1.1.0
         version: 1.11.1(@types/node@22.20.8)(@vitest/ui@5.1.2)(typescript@6.0.3)
@@ -887,8 +887,8 @@ packages:
     peerDependencies:
       eslint: '>= 8.57.1'
 
-  eslint-plugin-explicit-types@0.11.0:
-    resolution: {integrity: sha512-VSAz0k1U9uMOgoQUHyZUQ47PPkzmX7bnVDjmRAQdd2GdQnzrLjzHRxjyMB0Xtcxn667HE0skFdjrHvgsTa9wDg==}
+  eslint-plugin-explicit-types@0.12.0:
+    resolution: {integrity: sha512-X67l/2fMptbR40Tpdwkiu3OAppfGLbv53kUeI0ZPQYk6xGWBFCyThH+fDiRxniATBJ2RJiqsdaNbNQosxBxg6g==}
     engines: {node: '>=22.18'}
     peerDependencies:
       eslint: '>=9'
@@ -2161,7 +2161,7 @@ snapshots:
       - tsrs
       - typescript
 
-  eslint-plugin-explicit-types@0.11.0(eslint@9.39.5(supports-color@7.2.0)):
+  eslint-plugin-explicit-types@0.12.0(eslint@9.39.5(supports-color@7.2.0)):
     dependencies:
       '@eslint/core': 0.17.0
     optionalDependencies:
